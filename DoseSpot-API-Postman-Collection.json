@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "dosespot-api-collection-2025",
+    "name": "DoseSpot API Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Provider Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"testprovider\",\n  \"password\": \"testpass\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/auth/provider-login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "provider-login"] }
+      }
+    },
+    {
+      "name": "Get DoseSpot Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/auth/token", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "auth", "token"] }
+      }
+    },
+    {
+      "name": "Add Provider",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"npi\": \"1234567890\",\n  \"email\": \"john.doe@example.com\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/providers/", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "providers", ""] }
+      }
+    },
+    {
+      "name": "Add Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"gender\": \"F\",\n  \"dob\": \"1990-01-01\",\n  \"address\": \"123 Main St\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/patients/", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "patients", ""] }
+      }
+    },
+    {
+      "name": "Add Location",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Clinic A\",\n  \"address\": \"456 Clinic Rd\",\n  \"phone\": \"555-1234\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/locations/", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "locations", ""] }
+      }
+    },
+    {
+      "name": "Search Medications",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/medications/search?q=aspirin", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "medications", "search"], "query": [{"key": "q", "value": "aspirin"}] }
+      }
+    },
+    {
+      "name": "Create Prescription",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"patient_id\",\n  \"providerId\": \"provider_id\",\n  \"medicationId\": \"med_id\",\n  \"dosage\": \"10mg\",\n  \"quantity\": 30,\n  \"refills\": 2,\n  \"pharmacyId\": \"pharmacy_id\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/prescriptions/", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "prescriptions", ""] }
+      }
+    },
+    {
+      "name": "Search Pharmacies",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/pharmacies/search?query=CVS&zip=12345", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "pharmacies", "search"], "query": [{"key": "query", "value": "CVS"}, {"key": "zip", "value": "12345"}] }
+      }
+    },
+    {
+      "name": "Approve Refill",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refillRequestId\": \"refill_id\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/refills/approve", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "refills", "approve"] }
+      }
+    },
+    {
+      "name": "Deny Refill",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refillRequestId\": \"refill_id\",\n  \"reason\": \"Reason for denial\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/refills/deny", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "refills", "deny"] }
+      }
+    },
+    {
+      "name": "Medication History",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/medhistory/:patientId", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "medhistory", ":patientId"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "jwt", "value": "" }
+  ]
+}
